@@ -1,0 +1,182 @@
+/* Admin Sign Up Page Specific Styles */
+
+body {
+    background-color: #f5f2e0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.signup-container {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-form-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 50px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.signup-title {
+    color: #6b6b5d;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 600;
+    font-size: 28px;
+}
+
+.signup-form .form-control {
+    height: 55px;
+    border-radius: 30px;
+    padding: 10px 25px;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+}
+
+.signup-form .form-control:focus {
+    box-shadow: none;
+    border-color: #6b6b5d;
+    background-color: #fff;
+}
+
+.signup-form .form-control::placeholder {
+    color: #999;
+}
+
+.password-requirements {
+    margin-top: 15px;
+    padding: 0 10px;
+}
+
+.requirement-title,
+.requirement {
+    font-size: 12px;
+    color: #6b6b5d;
+    margin-bottom: 5px;
+}
+
+.password-strength-meter {
+    width: 100%;
+}
+
+.strength-meter-bar {
+    height: 5px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.strength-meter-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-meter-bar.weak::before {
+    width: 25%;
+    background-color: #ff4d4d;
+}
+
+.strength-meter-bar.medium::before {
+    width: 50%;
+    background-color: #ffaa4d;
+}
+
+.strength-meter-bar.strong::before {
+    width: 75%;
+    background-color: #4daaff;
+}
+
+.strength-meter-bar.very-strong::before {
+    width: 100%;
+    background-color: #4dff4d;
+}
+
+.strength-text {
+    font-size: 12px;
+    color: #6b6b5d;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.btn-signup {
+    background-color: #6b6b5d;
+    color: white;
+    border-radius: 30px;
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.btn-signup:hover {
+    background-color: #5a5a4e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-signup:active {
+    transform: translateY(0);
+}
+
+.form-message {
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.form-message.error {
+    color: #dc3545;
+}
+
+.form-message.success {
+    color: #28a745;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .signup-form-container {
+        padding: 30px 20px;
+    }
+    
+    .signup-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    
+    .signup-form .form-control {
+        height: 50px;
+        font-size: 14px;
+    }
+    
+    .btn-signup {
+        padding: 10px 30px;
+        font-size: 14px;
+    }
+    
+    .requirement-title,
+    .requirement {
+        font-size: 11px;
+    }
+}
