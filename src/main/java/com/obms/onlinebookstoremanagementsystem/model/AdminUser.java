@@ -2,16 +2,16 @@ package com.obms.onlinebookstoremanagementsystem.model;
 
 import java.util.List;
 
-public class adminUser extends user {
+public class AdminUser extends User {
     private String adminID;
     private String role;
     private List<String> permissions;
 
-    public adminUser(){
+    public AdminUser(){
         super();
     }
 
-    public adminUser(String userId, String firstName, String lastName, String password, String phoneNumber, String address, String adminID, String role, List<String> permissions) {
+    public AdminUser(String userId, String firstName, String lastName, String password, String phoneNumber, String address, String adminID, String role, List<String> permissions) {
         super(userId, firstName, lastName, password, phoneNumber, address);
         this.adminID = adminID;
         this.role = role;

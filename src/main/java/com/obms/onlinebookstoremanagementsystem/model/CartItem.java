@@ -1,15 +1,15 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
-public class cartItem {
+public class CartItem {
     private String cartID;
     private String customerID;
     private String bookID;
     private int quantity;
 
-    public cartItem(){
+    public CartItem(){
     }
 
-    public cartItem(String cartID, String customerID, String bookID, int quantity) {
+    public CartItem(String cartID, String customerID, String bookID, int quantity) {
         this.cartID = cartID;
         this.customerID = customerID;
         this.bookID = bookID;

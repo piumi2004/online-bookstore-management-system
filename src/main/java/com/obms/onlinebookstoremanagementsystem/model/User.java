@@ -1,6 +1,6 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
-public class user {
+public class User {
     protected String userId;
     protected String firstName;
     protected String lastName;
@@ -8,10 +8,10 @@ public class user {
     protected String phoneNumber;
     protected String address;
 
-    public user(){
+    public User(){
     }
 
-    public user(String userId, String firstName, String lastName, String password, String phoneNumber, String address)
+    public User(String userId, String firstName, String lastName, String password, String phoneNumber, String address)
     {
         this.userId = userId;
         this.firstName = firstName;

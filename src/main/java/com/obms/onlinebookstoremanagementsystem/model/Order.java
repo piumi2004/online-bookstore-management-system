@@ -1,10 +1,10 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
+import java.awt.print.Book;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
-public class order {
+public class Order {
     private String orderId;
     private String customerId;
     private LocalDate orderDate;
@@ -13,10 +13,10 @@ public class order {
     private String shippingAddress;
     private List<Book> items;
 
-    public order(){
+    public Order(){
     }
 
-    public order(String orderId, String customerId, LocalDate orderDate, double totalAmount, double deliveryFee, String shippingAddress, List<Book> items) {
+    public Order(String orderId, String customerId, LocalDate orderDate, double totalAmount, double deliveryFee, String shippingAddress, List<Book> items) {
         this.orderId = orderId;
         this.customerId = customerId;
         this.orderDate = orderDate;

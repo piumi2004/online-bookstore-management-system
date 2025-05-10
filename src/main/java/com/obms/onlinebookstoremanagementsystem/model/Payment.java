@@ -1,6 +1,6 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
-public class payment {
+public class Payment {
 
     private String paymentId;
     private String orderId;
@@ -9,10 +9,10 @@ public class payment {
     private String status;
     private String transactionId;
 
-    public payment(){
+    public Payment(){
     }
 
-    public payment(String paymentId, String orderId, String paymentMethod, double payment, String status, String transactionId) {
+    public Payment(String paymentId, String orderId, String paymentMethod, double payment, String status, String transactionId) {
         this.paymentId = paymentId;
         this.orderId = orderId;
         this.paymentMethod = paymentMethod;
