@@ -1,13 +1,13 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
-public class inventoryItem {
+public class InventoryItem {
     private String itemID;
     private int availableStock;
 
-    public inventoryItem(){
+    public InventoryItem(){
     }
 
-    public inventoryItem(String itemID, int availableStock) {
+    public InventoryItem(String itemID, int availableStock) {
         this.itemID = itemID;
         this.availableStock = availableStock;
     }

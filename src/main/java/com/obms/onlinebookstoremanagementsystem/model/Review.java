@@ -1,16 +1,16 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
-public class review {
+public class Review {
     private String reviewID;
     private String bookID;
     private String userID;
     private int rating;
     private String comment;
 
-    public review(){
+    public Review(){
     }
 
-    public review(String reviewID, String bookID, String userID, int rating, String comment) {
+    public Review(String reviewID, String bookID, String userID, int rating, String comment) {
         this.reviewID = reviewID;
         this.bookID = bookID;
         this.userID = userID;

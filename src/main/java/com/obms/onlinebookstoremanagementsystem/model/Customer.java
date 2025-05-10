@@ -3,16 +3,16 @@ package com.obms.onlinebookstoremanagementsystem.model;
 import java.awt.print.Book;
 import java.util.List;
 
-public class customer extends user {
+public class Customer extends User {
 
     private List<Book> wishList;
     private List<Order> orderHistory;
 
-    public customer(){
+    public Customer(){
         super();
     }
 
-    public customer(String userId, String firstName, String lastName, String password, String phoneNumber, String address, List<Book> wishList, List<Order> orderHistory)
+    public Customer(String userId, String firstName, String lastName, String password, String phoneNumber, String address, List<Book> wishList, List<Order> orderHistory)
     {
         super(userId, firstName, lastName, password, phoneNumber, address);
         this.wishList = wishList;

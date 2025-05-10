@@ -1,6 +1,6 @@
 package com.obms.onlinebookstoremanagementsystem.model;
 
-public class book {
+public class Book {
     private String bookID;
     private String title;
     private String author;
@@ -13,10 +13,10 @@ public class book {
     private int stock;
     private String binding;
 
-    public book(){
+    public Book(){
     }
 
-    public book(String bookID, String title, String author, String description, double price, String genre, int numberOfPages, String publisher, String isbn, int stock, String binding) {
+    public Book(String bookID, String title, String author, String description, double price, String genre, int numberOfPages, String publisher, String isbn, int stock, String binding) {
         this.bookID = bookID;
         this.title = title;
         this.author = author;
