@@ -11,15 +11,25 @@
     <!-- Google Fonts - Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Common CSS -->
-    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Page Specific CSS -->
-    <link rel="stylesheet" href="css/admin-signup.css">
+    <link rel="stylesheet" href="../../assets/css/admin-signup.css">
 </head>
 <body>
     <div class="signup-container">
         <div class="signup-form-container">
             <h1 class="signup-title">Admin Register</h1>
-            
+            <%
+                String error = request.getParameter("error");
+                if (error != null && !error.isEmpty()) {
+            %>
+            <div class="alert alert-danger">
+                <%= error %>
+            </div>
+            <%
+                }
+            %>
+
             <form id="adminSignupForm" class="signup-form" method="post" action="register">
                 <div class="row mb-3">
                     <div class="col-md-6 mb-3 mb-md-0">

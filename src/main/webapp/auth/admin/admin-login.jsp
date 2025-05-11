@@ -11,16 +11,27 @@
     <!-- Google Fonts - Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Common CSS -->
-    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="../../assets/css/common.css">
     <!-- Page Specific CSS -->
-    <link rel="stylesheet" href="css/admin-login.css">
+    <link rel="stylesheet" href="../../assets/css/admin-login.css">
 </head>
 <body>
     <div class="login-container">
         <div class="login-form-container">
             <h1 class="login-title">ADMIN LOG IN</h1>
+
+            <%
+                String error = request.getParameter("error");
+                if (error != null && !error.isEmpty()) {
+            %>
+            <div class="alert alert-danger">
+                <%= error %>
+            </div>
+            <%
+                }
+            %>
             
-            <form id="adminLoginForm" class="login-form">
+            <form id="adminLoginForm" class="login-form" method="post" action="login">
                 <div class="form-group mb-4">
                     <input type="text" id="employeeId" class="form-control" name="empId" placeholder="Employee ID" required>
                 </div>
