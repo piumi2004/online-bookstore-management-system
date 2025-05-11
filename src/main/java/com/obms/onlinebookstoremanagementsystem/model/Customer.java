@@ -12,9 +12,8 @@ public class Customer extends User {
         super();
     }
 
-    public Customer(String userId, String firstName, String lastName, String password, String phoneNumber, String address, List<Book> wishList, List<Order> orderHistory)
-    {
-        super(userId, firstName, lastName, password, phoneNumber, address);
+    public Customer(String userId, String firstName, String lastName, String email, String password, String phoneNumber, String address, List<Book> wishList, List<Order> orderHistory) {
+        super(userId, firstName, lastName, email, password, phoneNumber, address);
         this.wishList = wishList;
         this.orderHistory = orderHistory;
     }

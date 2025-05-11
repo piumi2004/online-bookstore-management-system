@@ -10,8 +10,8 @@ public class AdminUser extends User {
         super();
     }
 
-    public AdminUser(String userId, String firstName, String lastName, String password, String phoneNumber, String address, String adminID, String role) {
-        super(userId, firstName, lastName, password, phoneNumber, address);
+    public AdminUser(String userId, String firstName, String lastName, String email, String password, String phoneNumber, String address, String adminID, String role) {
+        super(userId, firstName, lastName, email, password, phoneNumber, address);
         this.adminID = adminID;
         this.role = role;
     }
