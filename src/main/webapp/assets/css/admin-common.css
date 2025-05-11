@@ -1,0 +1,191 @@
+/* Admin Common Styles */
+
+/* Admin Navigation */
+.admin-nav {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.admin-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-nav-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.admin-nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.admin-nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.admin-nav-link:hover {
+    color: #fff;
+}
+
+.admin-nav-link.active {
+    color: #fff;
+    font-weight: 500;
+}
+
+.admin-nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+}
+
+/* Admin Content Header */
+.admin-content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-content-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0;
+}
+
+.admin-content-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Admin Filters */
+.admin-filters {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.admin-filters .form-select,
+.admin-filters .form-control {
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+.admin-filters .form-select:focus,
+.admin-filters .form-control:focus {
+    box-shadow: none;
+    border-color: var(--primary-color);
+}
+
+/* Pagination */
+.pagination {
+    margin-top: 30px;
+}
+
+.pagination .page-link {
+    color: var(--primary-color);
+    border-color: #ddd;
+    padding: 8px 15px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+.pagination .page-link:focus {
+    box-shadow: none;
+}
+
+.pagination .page-link:hover {
+    background-color: #f5f5f5;
+    color: var(--primary-color);
+}
+
+/* Modal Styles */
+.modal-header {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.modal-header .btn-close {
+    color: #fff;
+    filter: invert(1) brightness(200%);
+}
+
+.modal-footer {
+    border-top: 1px solid #eee;
+    padding: 1rem;
+}
+
+.modal-footer .btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.modal-footer .btn-primary:hover {
+    background-color: #222;
+    border-color: #222;
+}
+
+/* Responsive Styles */
+@media (max-width: 767.98px) {
+    .admin-nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .admin-nav-title {
+        margin-bottom: 10px;
+    }
+    
+    .admin-nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+        gap: 15px;
+    }
+    
+    .admin-content-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .admin-content-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-nav-links {
+        gap: 10px;
+    }
+    
+    .admin-content-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .admin-content-actions .btn,
+    .admin-content-actions .dropdown {
+        width: 100%;
+    }
+}
