@@ -53,6 +53,21 @@ public class AdminService {
         return Optional.empty();
     }
 
+    public boolean deleteAdmin(String adminID) throws Exception {
+        List<AdminUser> admins=adminDao.getAdminUsers();
+        int index=-1;
+        for(int i=0;i<admins.size();i++){
+            if(admins.get(i).getAdminID().equals(adminID)){
+                index=i;
+            }
+        }
+        if(index!=-1){
+            throw new Exception("Admin Not Found");
+        }else{
+            return adminDao.deleteAdminUser(index);
+        }
+    }
+
     public boolean updatePassword(String empId,String newPassword){
         return adminDao.updatePassword(empId,newPassword);
     }

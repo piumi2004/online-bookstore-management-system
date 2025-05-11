@@ -41,4 +41,9 @@ public class AdminDao {
         return jsonFileActions.updateJsonFile(selectedAdminuser,selectedAdminindex);
     }
 
+    public boolean deleteAdminUser(int index)
+    {
+        return jsonFileActions.deleteJsonFile(index);
+    }
+
 }

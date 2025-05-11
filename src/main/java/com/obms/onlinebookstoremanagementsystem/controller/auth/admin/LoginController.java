@@ -20,7 +20,7 @@ public class LoginController extends HttpServlet {
         String password=req.getParameter("password");
 
         if(empId==null||password==null||empId.isEmpty()||password.isEmpty()){
-            resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-login.jsp?error=All firlds are required");
+            resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-login.jsp?error=All fie   rrlds are required");
             return;
         }
         try {
