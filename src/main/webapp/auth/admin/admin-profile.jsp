@@ -83,8 +83,8 @@
                 </button>
                 <div class="mobile-menu" id="mobileMenu">
                     <ul class="list-unstyled p-3">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="admin-profile.html">Admin Dashboard</a></li>
+                        <li><a href="index.jsp">Home</a></li>
+                        <li><a href="admin-profile.jsp">Admin Dashboard</a></li>
                         <li class="dropdown">
                             <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
                             <ul class="dropdown-menu">
@@ -114,13 +114,13 @@
                     </div>
                     
                     <div class="admin-nav">
-                        <a href="admin-profile.html" class="admin-nav-item">
+                        <a href="admin-profile.jsp" class="admin-nav-item">
                             <i class="fas fa-tachometer-alt me-2"></i> DASHBOARD
                         </a>
-                        <a href="admin-book-list.html" class="admin-nav-item">
+                        <a href="admin-book-list.jsp" class="admin-nav-item">
                             <i class="fas fa-boxes me-2"></i> INVENTORY
                         </a>
-                        <a href="admin-list.html" class="admin-nav-item">
+                        <a href="admin-list.jsp" class="admin-nav-item">
                             <i class="fas fa-users-cog me-2"></i> ADMIN MANAGEMENT
                         </a>
                         <a href="admin-logout.html" class="admin-nav-item">
