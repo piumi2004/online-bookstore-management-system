@@ -24,14 +24,16 @@ public class SignupController  extends HttpServlet {
 
         if (firstName == null || lastName == null || email == null || password == null ||
                 firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || password.isEmpty()) {
-                resp.sendRedirect(req.getContextPath()+"/admin-signup.jsp?error=All fields are required");
+                resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-signup.jsp?error=All fields are required");
             return;
         }
         try{
-            AdminUser adminUser = new AdminUser(UUIDGenerator.generate(),firstName,lastName, PasswordHash.hashPassword(password),null,null,UUIDGenerator.generateAdminId(),"ADMIN");
+            AdminUser adminUser = new AdminUser(UUIDGenerator.generate(),firstName,lastName,email, PasswordHash.hashPassword(password),null,null,UUIDGenerator.generateAdminId(),"ADMIN");
             adminService.registerAdmin(adminUser);
+            resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-login.jsp");
+            return;
         }catch(Exception e){
-            resp.sendRedirect(req.getContextPath()+"/admin-signup.jsp?error="+e.getMessage());
+            resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-signup.jsp?error="+e.getMessage());
         }
     }
 
