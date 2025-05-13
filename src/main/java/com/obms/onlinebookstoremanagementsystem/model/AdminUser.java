@@ -5,6 +5,7 @@ import java.util.List;
 public class AdminUser extends User {
     private String adminID;
     private String role;
+    private String image;
 
     public AdminUser(){
         super();
@@ -32,11 +33,20 @@ public class AdminUser extends User {
         this.role = role;
     }
 
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
     @Override
     public String toString() {
-        return "adminUser{" +
+        return "AdminUser{" +
                 "adminID='" + adminID + '\'' +
                 ", role='" + role + '\'' +
+                ", image='" + image + '\'' +
                 '}';
     }
 }

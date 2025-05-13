@@ -20,7 +20,7 @@ public class AdminService {
             EmailSender.sendEmail(adminUser.getEmail(), "Admin ID", adminUser.getAdminID());
             return true;
         }
-            return false;
+        return false;
     }
 
     public Optional<AdminUser> findById(String adminID){
@@ -54,22 +54,29 @@ public class AdminService {
     }
 
     public boolean deleteAdmin(String adminID) throws Exception {
-        List<AdminUser> admins=adminDao.getAdminUsers();
-        int index=-1;
-        for(int i=0;i<admins.size();i++){
-            if(admins.get(i).getAdminID().equals(adminID)){
-                index=i;
+        List<AdminUser> admins = adminDao.getAdminUsers();
+        int index = -1;
+        for(int i = 0; i < admins.size(); i++) {
+            if(admins.get(i).getAdminID().equals(adminID)) {
+                index = i;
+                break;
             }
         }
-        if(index!=-1){
+        if(index == -1) {
             throw new Exception("Admin Not Found");
-        }else{
-            return adminDao.deleteAdminUser(index);
         }
+        return adminDao.deleteAdminUser(index);
     }
 
     public boolean updatePassword(String empId,String newPassword){
         return adminDao.updatePassword(empId,newPassword);
     }
+
+    public List<AdminUser> getAllAdmins() {
+        return adminDao.getAdminUsers(); // Already returns List<AdminUser>
+    }
+
+
+
 
 }
