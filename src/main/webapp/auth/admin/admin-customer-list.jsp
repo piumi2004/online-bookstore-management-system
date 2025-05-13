@@ -95,10 +95,10 @@
             <div class="admin-nav-container">
                 <h2 class="admin-nav-title">Admin Dashboard</h2>
                 <div class="admin-nav-links">
-                    <a href="admin-dashboard.html" class="admin-nav-link">Dashboard</a>
+                    <a href="admin-prifile.html" class="admin-nav-link">Dashboard</a>
                     <a href="admin-book-list.html" class="admin-nav-link">Books</a>
-                    <a href="admin-customer-list.html" class="admin-nav-link active">Customers</a>
-                    <a href="admin-list.html" class="admin-nav-link">Admins</a>
+                    <a href="admin-customer-list.jsp" class="admin-nav-link active">Customers</a>
+                    <a href="admin-list.jsp" class="admin-nav-link">Admins</a>
                     <a href="admin-orders.html" class="admin-nav-link">Orders</a>
                 </div>
             </div>
@@ -111,19 +111,6 @@
             <div class="admin-content-header">
                 <h3 class="admin-content-title">Customer List</h3>
                 <div class="admin-content-actions">
-                    <button class="btn btn-primary" id="addCustomerBtn">
-                        <i class="fas fa-plus me-2"></i> Add New Customer
-                    </button>
-                    <div class="dropdown ms-2">
-                        <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-download me-2"></i> Export
-                        </button>
-                        <ul class="dropdown-menu" aria-labelledby="exportDropdown">
-                            <li><a class="dropdown-item" href="#" id="exportCSV">CSV</a></li>
-                            <li><a class="dropdown-item" href="#" id="exportPDF">PDF</a></li>
-                            <li><a class="dropdown-item" href="#" id="exportExcel">Excel</a></li>
-                        </ul>
-                    </div>
                 </div>
             </div>
 

@@ -108,7 +108,7 @@
             <div class="admin-sidebar">
                 <div class="admin-profile-info text-center">
                     <div class="admin-avatar-container">
-                        <img src="images/admin-avatar-placeholder.jpg" alt="Admin Avatar" class="admin-avatar" id="adminAvatar">
+                        <img src="../../assets/images/default-admin-pic.jpg" alt="Admin Avatar" class="admin-avatar" id="adminAvatar">
                     </div>
                     <h4 class="admin-name mt-3" id="adminName"><%= adminUser.getFirstName()%> <%= adminUser.getLastName()%></h4>
                 </div>
@@ -123,7 +123,7 @@
                     <a href="#" class="admin-nav-item" data-bs-toggle="modal" data-bs-target="#profileManagementModal">
                         <i class="fas fa-users-cog me-2"></i> PROFILE MANAGEMENT
                     </a>
-                    <a href="admin-logout.html" class="admin-nav-item">
+                    <a href="#" class="admin-nav-item" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal">
                         <i class="fas fa-sign-out-alt me-2"></i> LOG - OUT
                     </a>
                 </div>
@@ -270,6 +270,25 @@
 <script src="js/admin-common.js"></script>
 <!-- Page Specific JS -->
 <script src="js/admin-profile.js"></script>
+
+<!-- Logout Confirmation Modal -->
+<div class="modal fade" id="logoutConfirmModal" tabindex="-1" aria-labelledby="logoutConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="logoutConfirmModalLabel">Confirm Logout</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to logout?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a href="admin-login.jsp" class="btn btn-primary">Confirm Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
 

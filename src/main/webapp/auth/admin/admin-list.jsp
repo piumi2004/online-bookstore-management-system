@@ -123,19 +123,6 @@
         <div class="admin-content-header">
             <h3 class="admin-content-title">Admin Staff List</h3>
             <div class="admin-content-actions">
-                <button class="btn btn-primary" id="addAdminBtn">
-                    <i class="fas fa-plus me-2"></i> Add New Admin
-                </button>
-                <div class="dropdown ms-2">
-                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-download me-2"></i> Export
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="exportDropdown">
-                        <li><a class="dropdown-item" href="#" id="exportCSV">CSV</a></li>
-                        <li><a class="dropdown-item" href="#" id="exportPDF">PDF</a></li>
-                        <li><a class="dropdown-item" href="#" id="exportExcel">Excel</a></li>
-                    </ul>
-                </div>
             </div>
         </div>
 
@@ -180,26 +167,32 @@
 
         <!-- Dynamic Admin Grid -->
         <div class="admin-grid" id="adminGrid">
-            <div class="admin-card">
-                <div class="admin-img-container">
-                    <img src="../../assets/images/default-admin.jpg" alt="Admin" class="admin-img">
-                </div>
-                <div class="admin-info">
-                    <h3 class="admin-name">Hugh Jackman</h3>
-                    <p class="admin-role">Inventory Manager</p>
-                    <p class="admin-employee-id">Employee ID: 009</p>
-                    <p class="admin-email">hugh@chaptersbeyond.com</p>
-                    <p class="admin-phone">+94 75 525 24 67</p>
-                    <div class="admin-actions">
-                        <a href="admin-profile.jsp?id=${admin.adminID}" class="btn btn-outline-primary">View</a>
-                        <form action="remove" method="GET" style="display: inline;">
-                            <input type="hidden" name="empId" value="${admin.adminID}">
-                            <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Are you sure you want to delete this admin?')">Remove</button>
-                        </form>
-                    </div>
+            <div class="admin-cards-container">
+                <div class="row">
+                    <c:forEach var="admin" items="${adminList}">
+                        <div class="col-md-4 mb-4">
+                            <div class="admin-card">
+                                <div class="admin-card-img">
+                                    <img src="../../assets/images/default-admin-pic.jpg" alt="Admin Avatar" class="admin-avatar">
+                                </div>
+                                <div class="admin-card-content">
+                                    <h5 class="admin-name">${admin.firstName} ${admin.lastName}</h5>
+                                    <p class="admin-email"><i class="fas fa-envelope me-2"></i>${admin.email}</p>
+                                    <p class="admin-phone"><i class="fas fa-phone me-2"></i>${admin.phoneNumber}</p>
+                                    <div class="admin-actions">
+                                        <button class="btn btn-sm btn-primary" onclick="viewAdmin(${admin.id})">
+                                            <i class="fas fa-eye me-1"></i>View
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteAdmin(${admin.id})">
+                                            <i class="fas fa-trash me-1"></i>Delete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </c:forEach>
                 </div>
             </div>
-            <!-- More admin cards will be dynamically added here -->
         </div>
 
         <!-- Pagination (Optional – can fetch paginated results later) -->

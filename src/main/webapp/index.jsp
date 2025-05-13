@@ -191,34 +191,6 @@
     </div>
 </section>
 
-<!-- Newsletter Section -->
-<section class="newsletter-section py-5 my-4">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-8 text-center">
-                <h3 class="mb-3">Subscribe to Our Newsletter</h3>
-                <p class="mb-4">Stay updated with our latest releases, promotions, and literary events.</p>
-                <form class="newsletter-form" id="newsletterForm">
-                    <div class="input-group mb-3">
-                        <input type="email" class="form-control" placeholder="Your Email Address" aria-label="Email Address" id="newsletterEmail" required>
-                        <button class="btn btn-dark" type="submit" id="newsletterSubmit">Subscribe</button>
-                    </div>
-                    <div class="form-check text-start">
-                        <input class="form-check-input" type="checkbox" value="" id="privacyCheck" required>
-                        <label class="form-check-label" for="privacyCheck">
-                            I agree to the privacy policy
-                        </label>
-                    </div>
-                </form>
-                <div class="newsletter-success mt-3 d-none" id="newsletterSuccess">
-                    <div class="alert alert-success">
-                        Thank you for subscribing to our newsletter!
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- Footer -->
 <footer class="footer py-5">
