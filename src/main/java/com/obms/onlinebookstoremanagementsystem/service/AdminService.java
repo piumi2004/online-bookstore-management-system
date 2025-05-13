@@ -72,6 +72,24 @@ public class AdminService {
         return adminDao.updatePassword(empId,newPassword);
     }
 
+    public boolean updateAdmin(AdminUser admin) throws Exception {
+        List<AdminUser> admins = adminDao.getAdminUsers();
+        int index = -1;
+
+        for (int i = 0; i < admins.size(); i++) {
+            if (admins.get(i).getAdminID().equals(admin.getAdminID())) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index == -1) {
+            throw new Exception("Admin not found");
+        }
+
+        return adminDao.updateAdmin(admin, index);
+    }
+
     public List<AdminUser> getAllAdmins() {
         return adminDao.getAdminUsers(); // Already returns List<AdminUser>
     }

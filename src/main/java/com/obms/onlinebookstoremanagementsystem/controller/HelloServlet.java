@@ -1,4 +1,4 @@
-package com.obms.onlinebookstoremanagementsystem;
+package com.obms.onlinebookstoremanagementsystem.controller;
 
 import java.io.*;
 
