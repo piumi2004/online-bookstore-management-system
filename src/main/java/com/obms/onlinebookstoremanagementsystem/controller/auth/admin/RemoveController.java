@@ -20,7 +20,7 @@ public class RemoveController extends HttpServlet {
         super.doPost(req, resp);
         String empId=req.getParameter("empId");
 
-        if(empId!=null||empId.isEmpty()){
+        if(empId==null||empId.isEmpty()){
             resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-list.jsp?error=All fields are required");
             return;
         }
