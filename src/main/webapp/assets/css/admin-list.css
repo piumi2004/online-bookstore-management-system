@@ -1,20 +1,140 @@
 /* Admin List Page Specific Styles */
 
 /* Admin Grid */
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0;
+}
+
 .admin-card {
-    background-color: #fff;
-    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .admin-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.admin-img-container {
+    width: 100%;
+    padding-top: 100%;
+    position: relative;
+    background: #f5f5f5;
+}
+
+.admin-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-info {
+    padding: 1.25rem;
+}
+
+.admin-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.admin-role {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.admin-employee-id,
+.admin-email,
+.admin-phone {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 0.5rem;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.admin-actions button {
+    flex: 1;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.admin-card-header {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.admin-card-header h4 {
+    margin: 0;
+    color: #333;
+}
+
+.admin-role {
+    display: inline-block;
+    padding: 3px 8px;
+    background: #e9ecef;
+    border-radius: 15px;
+    font-size: 0.8em;
+    color: #666;
+}
+
+.admin-card-body p {
+    margin: 8px 0;
+    color: #666;
+}
+
+.admin-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-edit, .btn-delete {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+.btn-edit {
+    background: #007bff;
+    color: white;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+
+    background-color: var(--background-color, #fff);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+}
+
+.admin-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
 .admin-img-container {
@@ -81,8 +201,14 @@
 .admin-actions .btn {
     flex: 1;
     border-radius: 20px;
-    font-size: 0.8rem;
-    padding: 5px 10px;
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    transition: all 0.3s ease;
+}
+
+.admin-actions .btn-outline-danger {
+    border-color: #dc3545;
+    color: #dc3545;
 }
 
 .admin-actions .btn-outline-danger:hover {
@@ -97,7 +223,37 @@
 
 .admin-actions .btn-outline-primary:hover {
     background-color: var(--primary-color);
+    color: #fff;
     border-color: var(--primary-color);
+}
+
+/* Empty State */
+.admin-empty-state {
+    text-align: center;
+    padding: 40px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+}
+
+/* Loading Placeholder */
+.admin-card.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+}
+
+.admin-card.loading .admin-img {
+    background: linear-gradient(90deg, #eee 25%, #ddd 50%, #eee 75%);
+    background-size: 400% 100%;
+    animation: loadingShimmer 1.5s infinite linear;
+}
+
+@keyframes loadingShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
 }
 
 /* Admin Form */
@@ -108,32 +264,81 @@
     margin-top: 10px;
     border: 1px solid #ddd;
     border-radius: 5px;
-    display: none;
+    display: block;
 }
 
 /* Password Strength Meter */
 .password-strength-meter {
-    height: 5px;
-    background-color: #eee;
-    margin-top: 5px;
+    height: 6px;
+    background-color: #e9ecef;
+    margin-top: 6px;
     border-radius: 3px;
     overflow: hidden;
 }
 
 .password-strength-meter-fill {
     height: 100%;
+    width: 0%;
     border-radius: 3px;
     transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .password-strength-text {
     font-size: 0.75rem;
-    margin-top: 5px;
+    margin-top: 6px;
     color: #666;
+    font-weight: 500;
+}
+
+/* Notification Toast Style */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1050;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    animation: toastIn 0.3s forwards;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-notification.success {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.toast-notification.error {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Responsive */
 @media (max-width: 991.98px) {
+    .admin-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+
     .admin-card {
         margin-bottom: 20px;
     }
@@ -143,29 +348,29 @@
     .admin-name {
         font-size: 0.95rem;
     }
-    
+
     .admin-role {
         font-size: 0.85rem;
     }
-    
+
     .admin-employee-id,
     .admin-email,
     .admin-phone {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
     }
-    
+
     .admin-actions .btn {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
         padding: 4px 8px;
     }
 }
 
 @media (max-width: 575.98px) {
-    .admin-card {
-        margin-bottom: 15px;
-    }
-    
     .admin-info {
         padding: 10px;
+    }
+
+    .admin-grid {
+        gap: 15px;
     }
 }

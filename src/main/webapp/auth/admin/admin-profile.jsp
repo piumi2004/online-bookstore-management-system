@@ -34,14 +34,14 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-3 mb-3 mb-md-0">
-                    <a href="index.html" class="text-decoration-none">
+                    <a href="index.jsp" class="text-decoration-none">
                         <h1 class="logo m-0">Chapters & Beyond</h1>
                     </a>
                 </div>
                 <div class="col-md-5 mb-3 mb-md-0">
                     <div class="d-flex">
                         <div class="nav-links me-3 d-none d-md-flex">
-                            <a href="index.html" class="me-3">Home</a>
+                            <a href="index.jsp" class="me-3">Home</a>
                             <div class="dropdown d-inline-block">
                                 <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
                                 <ul class="dropdown-menu">
@@ -65,10 +65,10 @@
                             </form>
                         </div>
                         <div class="auth-cart">
-                            <a href="admin-profile.html" class="btn btn-outline-dark me-2 active">
+                            <a href="admin-profile.jsp" class="btn btn-outline-dark me-2 active">
                                 <i class="fas fa-user-shield me-1"></i>
                             </a>
-                            <a href="cart.html" class="btn btn-outline-dark position-relative">
+                            <a href="cart.jsp" class="btn btn-outline-dark position-relative">
                                 <i class="fas fa-shopping-cart"></i>
                                 <span class="cart-count" id="cartCount">0</span>
                             </a>
