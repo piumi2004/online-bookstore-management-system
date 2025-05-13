@@ -253,3 +253,23 @@
         width: 100%;
     }
 }
+
+/* Profile Management Modal Styles */
+#profileManagementModal .btn-lg {
+    padding: 1rem;
+    font-size: 1.1rem;
+    text-align: left;
+    transition: transform 0.2s;
+}
+
+#profileManagementModal .btn-lg:hover {
+    transform: translateY(-2px);
+}
+
+#profileManagementModal .modal-body {
+    padding: 2rem;
+}
+
+#profileManagementModal .btn i {
+    font-size: 1.2rem;
+}
