@@ -10,8 +10,6 @@ function showNotification(message, type) {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize admin data
-    initializeAdminData();
 
     // Add Admin button
     const addAdminBtn = document.getElementById('addAdminBtn');
@@ -29,14 +27,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Edit Admin buttons
-    const editButtons = document.querySelectorAll('.edit-admin-btn');
-    editButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const adminId = this.closest('.admin-card').getAttribute('data-id');
-            openAdminModal(adminId);
-        });
-    });
 
     // Remove Admin buttons
     const removeButtons = document.querySelectorAll('.remove-admin-btn');
@@ -193,7 +183,7 @@ function renderAdmins(admins) {
         card.innerHTML = `
             <div class="admin-card">
                 <div class="admin-img-container">
-                    <img src="${admin.image || 'images/admin-profile.jpg'}" alt="${admin.firstName} ${admin.lastName}" class="admin-img">
+                    <img src="${admin.image || '../images/default-admin-pic.jpg'}" alt="${admin.firstName} ${admin.lastName}" class="admin-img">
                 </div>
                 <div class="admin-info">
                     <h5 class="admin-name">${admin.firstName} ${admin.lastName}</h5>
@@ -484,26 +474,6 @@ function openDeleteModal(itemId, itemType) {
     deleteModal.show();
 }
 
-// Delete admin
-function deleteAdmin(adminId) {
-    // Get existing admins
-    let admins = JSON.parse(localStorage.getItem('adminData')) || [];
-
-    // Remove admin with matching ID
-    admins = admins.filter(admin => admin.id != adminId);
-
-    // Save updated admins to localStorage
-    localStorage.setItem('adminData', JSON.stringify(admins));
-
-    // Show success notification
-    showNotification('Admin deleted successfully!', 'success');
-
-    // In a real application, you would refresh the admin list here
-    // For this demo, we'll just reload the page
-    setTimeout(() => {
-        window.location.reload();
-    }, 1500);
-}
 
 // Search admins
 function searchAdmins(query) {
@@ -713,7 +683,7 @@ function filterAdmins() {
 
 function editAdmin(adminId) {
     // Implement edit functionality
-    console.log('Edit admin:', adminId);
+   window.location.href = `admin-profile-details.jsp?id=${adminId}`;
 }
 
 function deleteAdmin(adminId) {
@@ -725,7 +695,7 @@ function deleteAdmin(adminId) {
                 if (response.ok) {
                     loadAdminList();
                 } else {
-                    throw new Error('Failed to delete admin');
+                    loadAdminList();
                 }
             })
             .catch(error => {
@@ -733,26 +703,4 @@ function deleteAdmin(adminId) {
                 alert('Failed to delete admin');
             });
     }
-}
-
-function createAdminCard(admin) {
-    const card = document.createElement('div');
-    card.className = 'admin-card';
-    card.innerHTML = `
-        <div class="admin-img-container">
-            <img src="${admin.image || '../../assets/images/default-admin.jpg'}" alt="Admin" class="admin-img">
-        </div>
-        <div class="admin-info">
-            <h3 class="admin-name">${admin.firstName} ${admin.lastName}</h3>
-            <p class="admin-role">${admin.role}</p>
-            <p class="admin-employee-id">Employee ID: ${admin.adminID}</p>
-            <p class="admin-email">${admin.email}</p>
-            <p class="admin-phone">${admin.phoneNumber}</p>
-            <div class="admin-actions">
-                <button class="btn btn-outline-primary" onclick="viewAdmin('${admin.adminID}')">View</button>
-                <button class="btn btn-outline-danger" onclick="deleteAdmin('${admin.adminID}')">Remove</button>
-            </div>
-        </div>
-    `;
-    return card;
 }

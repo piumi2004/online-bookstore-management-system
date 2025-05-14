@@ -53,7 +53,7 @@
                             </button>
                         </form>
                     </div>
-                    <div class="auth-cart">
+                    <div class="auth-cart d-flex align-items-center">
                         <a href="login.html" class="btn btn-outline-dark me-2">
                             <i class="fas fa-user me-1"></i> Sign in/Sign up
                         </a>

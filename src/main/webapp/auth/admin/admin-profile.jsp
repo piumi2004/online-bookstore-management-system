@@ -64,7 +64,7 @@
                             </button>
                         </form>
                     </div>
-                    <div class="auth-cart">
+                    <div class="auth-cart d-flex align-items-center">
                         <a href="admin-profile.jsp" class="btn btn-outline-dark me-2 active">
                             <i class="fas fa-user-shield me-1"></i>
                         </a>

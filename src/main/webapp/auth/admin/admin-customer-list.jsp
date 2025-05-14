@@ -1,3 +1,15 @@
+<%@ page import="com.obms.onlinebookstoremanagementsystem.model.AdminUser" %>
+<%
+    AdminUser adminUser = (AdminUser) session.getAttribute("adminUser");
+    if (adminUser == null) {
+        // Forward server-side to another page
+        RequestDispatcher rd = request.getRequestDispatcher("another_page.jsp");
+        rd.forward(request, response);
+        return; // stop further processing
+    }
+%>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,63 +30,20 @@
     <link rel="stylesheet" href="../../assets/css/admin-customer-list.css">
 </head>
 <body>
-    <!-- Header/Navigation -->
-    <header class="py-3">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-3 mb-3 mb-md-0">
-                    <a href="index.html" class="text-decoration-none">
-                        <h1 class="logo m-0">Chapters & Beyond</h1>
-                    </a>
-                </div>
-                <div class="col-md-5 mb-3 mb-md-0">
-                    <div class="d-flex">
-                        <div class="nav-links me-3 d-none d-md-flex">
-                            <a href="index.html" class="me-3">Home</a>
-                            <div class="dropdown d-inline-block">
-                                <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
-                                    <li><a class="dropdown-item" href="non-fiction.html">Non-Fiction</a></li>
-                                    <li><a class="dropdown-item" href="historic.html">Historic</a></li>
-                                    <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="d-flex justify-content-end">
-                        <div class="search-container me-3">
-                            <form class="d-flex position-relative">
-                                <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search" id="searchInput">
-                                <button class="btn search-btn" type="submit">
-                                    <i class="fas fa-search"></i>
-                                </button>
-                            </form>
-                        </div>
-                        <div class="auth-cart">
-                            <a href="admin-dashboard.html" class="btn btn-outline-dark me-2 active">
-                                <i class="fas fa-user-shield me-1"></i>
-                            </a>
-                            <a href="cart.html" class="btn btn-outline-dark position-relative">
-                                <i class="fas fa-shopping-cart"></i>
-                                <span class="cart-count" id="cartCount">0</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<!-- Header/Navigation -->
+<header class="py-3">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-3 mb-3 mb-md-0">
+                <a href="index.jsp" class="text-decoration-none">
+                    <h1 class="logo m-0">Chapters & Beyond</h1>
+                </a>
             </div>
-            <!-- Mobile Menu Toggle -->
-            <div class="mobile-menu-toggle d-md-none mt-3">
-                <button class="btn btn-outline-dark w-100" id="mobileMenuToggle">
-                    <i class="fas fa-bars me-2"></i> Menu
-                </button>
-                <div class="mobile-menu" id="mobileMenu">
-                    <ul class="list-unstyled p-3">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
-                        <li class="dropdown">
+            <div class="col-md-5 mb-3 mb-md-0">
+                <div class="d-flex">
+                    <div class="nav-links me-3 d-none d-md-flex">
+                        <a href="index.jsp" class="me-3">Home</a>
+                        <div class="dropdown d-inline-block">
                             <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
@@ -82,12 +51,55 @@
                                 <li><a class="dropdown-item" href="historic.html">Historic</a></li>
                                 <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
                             </ul>
-                        </li>
-                    </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex justify-content-end">
+                    <div class="search-container me-3">
+                        <form class="d-flex position-relative">
+                            <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search" id="searchInput">
+                            <button class="btn search-btn" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="auth-cart d-flex align-items-center">
+                        <a href="admin-profile.jsp" class="btn btn-outline-dark me-2 active">
+                            <i class="fas fa-user-shield me-1"></i>
+                        </a>
+                        <a href="cart.jsp" class="btn btn-outline-dark position-relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </header>
+        <!-- Mobile Menu Toggle -->
+        <div class="mobile-menu-toggle d-md-none mt-3">
+            <button class="btn btn-outline-dark w-100" id="mobileMenuToggle">
+                <i class="fas fa-bars me-2"></i> Menu
+            </button>
+            <div class="mobile-menu" id="mobileMenu">
+                <ul class="list-unstyled p-3">
+                    <li><a href="index.jsp">Home</a></li>
+                    <li><a href="admin-profile.jsp">Admin Dashboard</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
+                            <li><a class="dropdown-item" href="non-fiction.html">Non-Fiction</a></li>
+                            <li><a class="dropdown-item" href="historic.html">Historic</a></li>
+                            <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>
 
     <!-- Admin Navigation -->
     <section class="admin-nav py-3">

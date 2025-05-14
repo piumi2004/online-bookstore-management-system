@@ -3,8 +3,7 @@
     AdminUser adminUser = (AdminUser) session.getAttribute("adminUser");
     if (adminUser == null) {
         // Forward server-side to another page
-        RequestDispatcher rd = request.getRequestDispatcher("another_page.jsp");
-        rd.forward(request, response);
+        response.sendRedirect("admin-login.jsp");
         return; // stop further processing
     }
 %>
@@ -34,14 +33,14 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-3 mb-3 mb-md-0">
-                <a href="index.html" class="text-decoration-none">
+                <a href="index.jsp" class="text-decoration-none">
                     <h1 class="logo m-0">Chapters & Beyond</h1>
                 </a>
             </div>
             <div class="col-md-5 mb-3 mb-md-0">
                 <div class="d-flex">
                     <div class="nav-links me-3 d-none d-md-flex">
-                        <a href="index.html" class="me-3">Home</a>
+                        <a href="index.jsp" class="me-3">Home</a>
                         <div class="dropdown d-inline-block">
                             <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
                             <ul class="dropdown-menu">
@@ -64,11 +63,11 @@
                             </button>
                         </form>
                     </div>
-                    <div class="auth-cart">
+                    <div class="auth-cart d-flex align-items-center">
                         <a href="admin-profile.jsp" class="btn btn-outline-dark me-2 active">
                             <i class="fas fa-user-shield me-1"></i>
                         </a>
-                        <a href="cart.html" class="btn btn-outline-dark position-relative">
+                        <a href="cart.jsp" class="btn btn-outline-dark position-relative">
                             <i class="fas fa-shopping-cart"></i>
                             <span class="cart-count" id="cartCount">0</span>
                         </a>
@@ -76,7 +75,6 @@
                 </div>
             </div>
         </div>
-
         <!-- Mobile Menu Toggle -->
         <div class="mobile-menu-toggle d-md-none mt-3">
             <button class="btn btn-outline-dark w-100" id="mobileMenuToggle">
@@ -84,7 +82,7 @@
             </button>
             <div class="mobile-menu" id="mobileMenu">
                 <ul class="list-unstyled p-3">
-                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.jsp">Home</a></li>
                     <li><a href="admin-profile.jsp">Admin Dashboard</a></li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
@@ -100,7 +98,6 @@
         </div>
     </div>
 </header>
-
 <!-- Admin Navigation -->
 <section class="admin-nav py-3">
     <div class="container">
@@ -131,9 +128,6 @@
                 <div class="col-md-3 mb-3 mb-md-0">
                     <select class="form-select" id="roleFilter">
                         <option value="">All Roles</option>
-                        <option value="inventory-manager">Inventory Manager</option>
-                        <option value="sales-manager">Sales Manager</option>
-                        <option value="customer-service">Customer Service</option>
                         <option value="admin">Admin</option>
                     </select>
                 </div>
@@ -141,15 +135,12 @@
                     <select class="form-select" id="statusFilter">
                         <option value="">All Status</option>
                         <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
                     </select>
                 </div>
                 <div class="col-md-3 mb-3 mb-md-0">
                     <select class="form-select" id="sortOptions">
                         <option value="name-asc">Name: A to Z</option>
                         <option value="name-desc">Name: Z to A</option>
-                        <option value="role-asc">Role: A to Z</option>
-                        <option value="role-desc">Role: Z to A</option>
                         <option value="id-asc">ID: Low to High</option>
                         <option value="id-desc">ID: High to Low</option>
                     </select>
@@ -169,28 +160,6 @@
         <div class="admin-grid" id="adminGrid">
             <div class="admin-cards-container">
                 <div class="row">
-                    <c:forEach var="admin" items="${adminList}">
-                        <div class="col-md-4 mb-4">
-                            <div class="admin-card">
-                                <div class="admin-card-img">
-                                    <img src="../../assets/images/default-admin-pic.jpg" alt="Admin Avatar" class="admin-avatar">
-                                </div>
-                                <div class="admin-card-content">
-                                    <h5 class="admin-name">${admin.firstName} ${admin.lastName}</h5>
-                                    <p class="admin-email"><i class="fas fa-envelope me-2"></i>${admin.email}</p>
-                                    <p class="admin-phone"><i class="fas fa-phone me-2"></i>${admin.phoneNumber}</p>
-                                    <div class="admin-actions">
-                                        <button class="btn btn-sm btn-primary" onclick="viewAdmin(${admin.id})">
-                                            <i class="fas fa-eye me-1"></i>View
-                                        </button>
-                                        <button class="btn btn-sm btn-danger" onclick="deleteAdmin(${admin.id})">
-                                            <i class="fas fa-trash me-1"></i>Delete
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </c:forEach>
                 </div>
             </div>
         </div>
