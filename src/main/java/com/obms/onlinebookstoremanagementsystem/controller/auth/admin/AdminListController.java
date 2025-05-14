@@ -10,7 +10,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
+import java.util.Optional;
 
 @WebServlet(urlPatterns = {"/auth/admin/list"})
 public class AdminListController extends HttpServlet {
@@ -21,14 +23,41 @@ public class AdminListController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         // Remove the switch case and directly send the admin list
-        sendAdminListAsJson(resp);
-    }
+        sendAdminListAsJson(req,resp);
+}
 
-    private void sendAdminListAsJson(HttpServletResponse resp) throws IOException {
+private void sendAdminListAsJson(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String id = req.getParameter("id");
+        try{
+
+        if(id==null){
+
         List<AdminUser> admins = adminService.getAllAdmins();
         resp.setContentType("application/json");
         resp.setCharacterEncoding("UTF-8");
         resp.getWriter().write(objectMapper.writeValueAsString(admins));
+        return;
+        } else {
+           Optional<AdminUser> adminUserOptional = adminService.findById(id);
+           if(adminUserOptional.isPresent()){
+
+            resp.setContentType("application/json");
+            resp.setCharacterEncoding("UTF-8");
+            resp.getWriter().write(objectMapper.writeValueAsString(adminUserOptional.get()));
+
+           } else {
+               resp.setStatus(404);
+               resp.getWriter().write("Not Found");
+
+           }
+        }
+        } catch(Exception e){
+            resp.setStatus(500);
+            resp.getWriter().write("Internal Server Error");
+        }
+
+
+
     }
 
     @Override

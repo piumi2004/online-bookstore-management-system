@@ -26,7 +26,7 @@ public class RemoveController extends HttpServlet {
         }
         try {
             adminService.deleteAdmin(empId);
-            resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-list.jsp");
+            resp.setStatus(HttpServletResponse.SC_OK);
         }catch(Exception e){
             resp.sendRedirect(req.getContextPath()+"/auth/admin/admin-list.jsp?error="+e.getMessage());
         }
