@@ -123,39 +123,6 @@
             </div>
         </div>
 
-        <div class="admin-filters mb-4">
-            <div class="row">
-                <div class="col-md-3 mb-3 mb-md-0">
-                    <select class="form-select" id="roleFilter">
-                        <option value="">All Roles</option>
-                        <option value="admin">Admin</option>
-                    </select>
-                </div>
-                <div class="col-md-3 mb-3 mb-md-0">
-                    <select class="form-select" id="statusFilter">
-                        <option value="">All Status</option>
-                        <option value="active">Active</option>
-                    </select>
-                </div>
-                <div class="col-md-3 mb-3 mb-md-0">
-                    <select class="form-select" id="sortOptions">
-                        <option value="name-asc">Name: A to Z</option>
-                        <option value="name-desc">Name: Z to A</option>
-                        <option value="id-asc">ID: Low to High</option>
-                        <option value="id-desc">ID: High to Low</option>
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Search admins..." id="adminSearch">
-                        <button class="btn btn-outline-secondary" type="button" id="adminSearchBtn">
-                            <i class="fas fa-search"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <!-- Dynamic Admin Grid -->
         <div class="admin-grid" id="adminGrid">
             <div class="admin-cards-container">

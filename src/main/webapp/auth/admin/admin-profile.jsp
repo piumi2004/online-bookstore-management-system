@@ -34,19 +34,19 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-3 mb-3 mb-md-0">
-                <a href="index.jsp" class="text-decoration-none">
+                <a href="../../index.jsp" class="text-decoration-none">
                     <h1 class="logo m-0">Chapters & Beyond</h1>
                 </a>
             </div>
             <div class="col-md-5 mb-3 mb-md-0">
                 <div class="d-flex">
                     <div class="nav-links me-3 d-none d-md-flex">
-                        <a href="index.jsp" class="me-3">Home</a>
+                        <a href="../../index.jsp" class="me-3">Home</a>
                         <div class="dropdown d-inline-block">
                             <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
-                                <li><a class="dropdown-item" href="non-fiction.html">Non-Fiction</a></li>
+                                <li><a class="dropdown-item" href="../../fiction.jsp">Fiction</a></li>
+                                <li><a class="dropdown-item" href="../../non-fiction.jsp">Non-Fiction</a></li>
                                 <li><a class="dropdown-item" href="historic.html">Historic</a></li>
                                 <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
                             </ul>
@@ -68,7 +68,7 @@
                         <a href="admin-profile.jsp" class="btn btn-outline-dark me-2 active">
                             <i class="fas fa-user-shield me-1"></i>
                         </a>
-                        <a href="cart.jsp" class="btn btn-outline-dark position-relative">
+                        <a href="../../cart.jsp" class="btn btn-outline-dark position-relative">
                             <i class="fas fa-shopping-cart"></i>
                             <span class="cart-count" id="cartCount">0</span>
                         </a>
@@ -83,13 +83,13 @@
             </button>
             <div class="mobile-menu" id="mobileMenu">
                 <ul class="list-unstyled p-3">
-                    <li><a href="index.jsp">Home</a></li>
+                    <li><a href="../../index.jsp">Home</a></li>
                     <li><a href="admin-profile.jsp">Admin Dashboard</a></li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
-                            <li><a class="dropdown-item" href="non-fiction.html">Non-Fiction</a></li>
+                            <li><a class="dropdown-item" href="../../fiction.jsp">Fiction</a></li>
+                            <li><a class="dropdown-item" href="../../non-fiction.jsp">Non-Fiction</a></li>
                             <li><a class="dropdown-item" href="historic.html">Historic</a></li>
                             <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
                         </ul>
@@ -117,11 +117,12 @@
                     <a href="admin-profile.jsp" class="admin-nav-item">
                         <i class="fas fa-tachometer-alt me-2"></i> DASHBOARD
                     </a>
-                    <a href="admin-book-list.jsp" class="admin-nav-item">
+                    <a href="../../admin-book-list.jsp" class="admin-nav-item">
                         <i class="fas fa-boxes me-2"></i> INVENTORY
                     </a>
-                    <a href="#" class="admin-nav-item" data-bs-toggle="modal" data-bs-target="#profileManagementModal">
-                        <i class="fas fa-users-cog me-2"></i> PROFILE MANAGEMENT
+                    <a href="admin-list.jsp" class="admin-nav-item">
+                        <i class="fas fa-boxes me-2"></i> ADMIN MANAGEMENT
+                    </a>
                     </a>
                     <a href="#" class="admin-nav-item" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal">
                         <i class="fas fa-sign-out-alt me-2"></i> LOG - OUT
@@ -199,8 +200,8 @@
                     <div class="col-md-4 mb-4 mb-md-0">
                         <h5 class="footer-heading">Categories</h5>
                         <ul class="footer-links">
-                            <li><a href="fiction.html">Fiction</a></li>
-                            <li><a href="non-fiction.html">Non-Fiction</a></li>
+                            <li><a href="../../fiction.jsp">Fiction</a></li>
+                            <li><a href="../../non-fiction.jsp">Non-Fiction</a></li>
                             <li><a href="historic.html">Historic</a></li>
                             <li><a href="scientific.html">Scientific</a></li>
                         </ul>
@@ -208,9 +209,9 @@
                     <div class="col-md-4 mb-4 mb-md-0">
                         <h5 class="footer-heading">Quick Action</h5>
                         <ul class="footer-links">
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="about.html">About</a></li>
-                            <li><a href="products.html">Products</a></li>
+                            <li><a href="../../index.jsp">Home</a></li>
+                            <li><a href="../../about.jsp">About</a></li>
+                            <li><a href="../../products.jsp">Products</a></li>
                         </ul>
                     </div>
                     <div class="col-md-4">
@@ -241,27 +242,6 @@
     </div>
 </footer>
 
-<div class="modal fade" id="profileManagementModal" tabindex="-1" aria-labelledby="profileManagementModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="profileManagementModalLabel">Choose Management Type</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="d-grid gap-3">
-                    <a href="admin-list.jsp" class="btn btn-primary btn-lg">
-                        <i class="fas fa-user-shield me-2"></i>Admin Management
-                    </a>
-                    <a href="admin-customer-list.jsp" class="btn btn-success btn-lg">
-                        <i class="fas fa-users me-2"></i>User Management
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!-- Common JS -->
@@ -284,7 +264,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <a href="admin-login.jsp" class="btn btn-primary">Confirm Logout</a>
+                <a href="../../login.jsp" class="btn btn-primary">Confirm Logout</a>
             </div>
         </div>
     </div>
