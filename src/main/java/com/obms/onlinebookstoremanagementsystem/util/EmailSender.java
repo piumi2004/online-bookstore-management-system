@@ -8,8 +8,8 @@ import java.util.Properties;
 public class EmailSender {
     protected static   final String host = "smtp.gmail.com";
     protected static final String port = "587";
-    protected static   final String username = "nuwanthadias@gmail.com";
-    protected static final String password = "sllt xmvg mhfn peww";
+    protected static   final String username = "oshanamaheepala510@gmail.com";
+    protected static final String password = "fnsq bocy fzdf bztg";
     
     public static boolean sendEmail(String to, String subject, String message) {
         Properties properties = new Properties();

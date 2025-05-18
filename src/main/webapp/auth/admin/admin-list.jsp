@@ -1,0 +1,218 @@
+<%@ page import="com.obms.onlinebookstoremanagementsystem.model.AdminUser" %>
+<%
+    AdminUser adminUser = (AdminUser) session.getAttribute("adminUser");
+    if (adminUser == null) {
+        // Forward server-side to another page
+        response.sendRedirect("admin-login.jsp");
+        return; // stop further processing
+    }
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin List | Chapters & Beyond</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <!-- Admin Common CSS -->
+    <link rel="stylesheet" href="../../assets/css/admin-common.css">
+    <!-- Page Specific CSS -->
+    <link rel="stylesheet" href="../../assets/css/admin-list.css">
+</head>
+<body>
+
+<!-- Header/Navigation -->
+<header class="py-3">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-3 mb-3 mb-md-0">
+                <a href="index.jsp" class="text-decoration-none">
+                    <h1 class="logo m-0">Chapters & Beyond</h1>
+                </a>
+            </div>
+            <div class="col-md-5 mb-3 mb-md-0">
+                <div class="d-flex">
+                    <div class="nav-links me-3 d-none d-md-flex">
+                        <a href="index.jsp" class="me-3">Home</a>
+                        <div class="dropdown d-inline-block">
+                            <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
+                                <li><a class="dropdown-item" href="non-fiction.html">Non-Fiction</a></li>
+                                <li><a class="dropdown-item" href="historic.html">Historic</a></li>
+                                <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex justify-content-end">
+                    <div class="search-container me-3">
+                        <form class="d-flex position-relative">
+                            <input class="form-control search-input" type="search" placeholder="Search" aria-label="Search" id="searchInput">
+                            <button class="btn search-btn" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="auth-cart d-flex align-items-center">
+                        <a href="admin-profile.jsp" class="btn btn-outline-dark me-2 active">
+                            <i class="fas fa-user-shield me-1"></i>
+                        </a>
+                        <a href="cart.jsp" class="btn btn-outline-dark position-relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Toggle -->
+        <div class="mobile-menu-toggle d-md-none mt-3">
+            <button class="btn btn-outline-dark w-100" id="mobileMenuToggle">
+                <i class="fas fa-bars me-2"></i> Menu
+            </button>
+            <div class="mobile-menu" id="mobileMenu">
+                <ul class="list-unstyled p-3">
+                    <li><a href="index.jsp">Home</a></li>
+                    <li><a href="admin-profile.jsp">Admin Dashboard</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">Categories</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
+                            <li><a class="dropdown-item" href="non-fiction.html">Non-Fiction</a></li>
+                            <li><a class="dropdown-item" href="historic.html">Historic</a></li>
+                            <li><a class="dropdown-item" href="scientific.html">Scientific</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Admin Navigation -->
+<section class="admin-nav py-3">
+    <div class="container">
+        <div class="admin-nav-container">
+            <h2 class="admin-nav-title">Admin Dashboard</h2>
+            <div class="admin-nav-links">
+                <a href="admin-profile.jsp" class="admin-nav-link">Dashboard</a>
+                <a href="admin-book-list.html" class="admin-nav-link">Books</a>
+                <a href="admin-customer-list.html" class="admin-nav-link">Customers</a>
+                <a href="admin-list.jsp" class="admin-nav-link active">Admins</a>
+                <a href="admin-orders.html" class="admin-nav-link">Orders</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Admin List Section -->
+<section class="admin-list-section py-4">
+    <div class="container">
+        <div class="admin-content-header">
+            <h3 class="admin-content-title">Admin Staff List</h3>
+            <div class="admin-content-actions">
+            </div>
+        </div>
+
+        <!-- Dynamic Admin Grid -->
+        <div class="admin-grid" id="adminGrid">
+            <div class="admin-cards-container">
+                <div class="row">
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination (Optional – can fetch paginated results later) -->
+        <nav aria-label="Admin list pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</section>
+
+<!-- Add/Edit Admin Modal -->
+<jsp:include page="../components/modals/admin-model.jsp" />
+
+<!-- Delete Confirmation Modal -->
+<jsp:include page="../components/modals/delete-model.jsp" />
+
+<!-- Footer -->
+<footer class="footer py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h3 class="logo mb-4">Chapters & Beyond</h3>
+                <p class="footer-text">
+                    Discover a world of stories at Chapters & Beyond. From timeless classics to the latest bestsellers, we bring you a carefully curated selection of books across all genres.
+                </p>
+            </div>
+            <div class="col-md-8">
+                <div class="row">
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <h5 class="footer-heading">Categories</h5>
+                        <ul class="footer-links">
+                            <li><a href="fiction.html">Fiction</a></li>
+                            <li><a href="non-fiction.html">Non-Fiction</a></li>
+                            <li><a href="historic.html">Historic</a></li>
+                            <li><a href="scientific.html">Scientific</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-4 mb-md-0">
+                        <h5 class="footer-heading">Quick Action</h5>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="products.html">Products</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5 class="footer-heading">Contact Details</h5>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt me-2"></i> SLIIT Malabe Campus</li>
+                            <li><i class="fas fa-phone me-2"></i> +11 754 4801</li>
+                            <li><i class="fas fa-globe me-2"></i> www.chaptersandbeyond.lk</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <p class="copyright text-center">Copyright © 2025 | Chapters & Beyond</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap @5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Common JS -->
+<script src="../../assets/js/common.js"></script>
+
+<!-- Admin Common JS -->
+<script src="../../assets/js/admin-common.js"></script>
+
+<!-- Admin List JS -->
+<script src="../../assets/js/admin-list.js"></script>
+</body>
+</html>

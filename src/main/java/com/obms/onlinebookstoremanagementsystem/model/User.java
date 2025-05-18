@@ -4,6 +4,7 @@ public class User {
     protected String userId;
     protected String firstName;
     protected String lastName;
+    protected String email;
     protected String password;
     protected String phoneNumber;
     protected String address;
@@ -11,11 +12,11 @@ public class User {
     public User(){
     }
 
-    public User(String userId, String firstName, String lastName, String password, String phoneNumber, String address)
-    {
+    public User(String userId, String firstName, String lastName, String email, String password, String phoneNumber, String address) {
         this.userId = userId;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.email = email;
         this.password = password;
         this.phoneNumber = phoneNumber;
         this.address = address;
@@ -69,12 +70,21 @@ public class User {
         this.address = address;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     @Override
     public String toString() {
-        return "user{" +
+        return "User{" +
                 "userId='" + userId + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
+                ", email='" + email + '\'' +
                 ", password='" + password + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
                 ", address='" + address + '\'' +

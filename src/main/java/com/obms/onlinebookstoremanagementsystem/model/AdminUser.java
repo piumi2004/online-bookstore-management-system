@@ -5,17 +5,16 @@ import java.util.List;
 public class AdminUser extends User {
     private String adminID;
     private String role;
-    private List<String> permissions;
+    private String image;
 
     public AdminUser(){
         super();
     }
 
-    public AdminUser(String userId, String firstName, String lastName, String password, String phoneNumber, String address, String adminID, String role, List<String> permissions) {
-        super(userId, firstName, lastName, password, phoneNumber, address);
+    public AdminUser(String userId, String firstName, String lastName, String email, String password, String phoneNumber, String address, String adminID, String role) {
+        super(userId, firstName, lastName, email, password, phoneNumber, address);
         this.adminID = adminID;
         this.role = role;
-        this.permissions = permissions;
     }
 
     public String getAdminID() {
@@ -34,20 +33,20 @@ public class AdminUser extends User {
         this.role = role;
     }
 
-    public List<String> getPermissions() {
-        return permissions;
+    public String getImage() {
+        return image;
     }
 
-    public void setPermissions(List<String> permissions) {
-        this.permissions = permissions;
+    public void setImage(String image) {
+        this.image = image;
     }
 
     @Override
     public String toString() {
-        return "adminUser{" +
+        return "AdminUser{" +
                 "adminID='" + adminID + '\'' +
                 ", role='" + role + '\'' +
-                ", permissions=" + permissions +
+                ", image='" + image + '\'' +
                 '}';
     }
 }

@@ -20,4 +20,9 @@ public class PasswordHash {
             };
         }
     }
+
+    public static boolean checkPassword(String password, String checkPassword) {
+        String hashedPassword = hashPassword(password);
+        return hashedPassword.equals(checkPassword);
+    }
 }
